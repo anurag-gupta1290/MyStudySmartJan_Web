@@ -4,7 +4,8 @@ COPY . .
 RUN mvn clean package -DskipTests
 
 # Step 2: Run stage
-FROM openjdk:17-jdk-slim
+# Humne image badal kar 'eclipse-temurin' kar di hai jo zyada stable hai
+FROM eclipse-temurin:17-jdk-jammy
 COPY --from=build /target/*.jar app.jar
-EXPOSE 8080
+EXPOSE 8089
 ENTRYPOINT ["java", "-jar", "app.jar"]
